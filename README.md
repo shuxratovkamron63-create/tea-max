@@ -1,16 +1,49 @@
-# React + Vite
+# Lala Store — nF-3063
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Учебный интернет-магазин детской одежды: React 19, Vite, Tailwind CSS 4,
+react-router-dom и json-server.
 
-Currently, two official plugins are available:
+## Запуск
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run api   # json-server: http://localhost:3001
+npm run dev   # Vite: http://localhost:5173
+```
 
-## React Compiler
+`npm run api` и `npm run dev` запускаются в двух терминалах. Если API не
+запущен, каталог работает из локального seed-набора, а заказы сохраняются в
+localStorage (демо-режим).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Маршруты
 
-## Expanding the Oxlint configuration
+- `/` — главная и каталог
+- `/cart` — корзина
+- `/order` — «Товары в заказе» и оформление
+- `/admin/orders` — админ-панель заказов
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Реализовано (Музаффар — корзина и заказы)
+
+- `CartContext`: добавление товара, количество, выбор товаров, сохранение в
+  localStorage, счётчик в шапке.
+- Корзина: чекбоксы, +/−, удаление, «Итого», «К оплате», «Ранее вы смотрели».
+- «Товары в заказе» и модальное окно оформления: регион, доставка, оплата,
+  данные покупателя, валидация, запись заказа в `db.json`.
+- «Купить в 1 клик»: имя, телефон, email, комментарий.
+- Админ-панель: фильтры, поиск, детали заказа и статусы «Новый» → «Оплачен» →
+  «Отправлен» → «Доставлен» / «Отменён».
+- Адаптивная мобильная вёрстка.
+
+> Шапка, каталог и футер — минимальный каркас, чтобы корзину и заказы можно
+> было запускать и проверять. Участники, отвечающие за эти блоки, могут
+> заменить их своими компонентами.
+
+## Данные
+
+`db.json` содержит `products`, `orders` и `reviews`. Заказы отправляются на
+`http://localhost:3001`; адрес можно переопределить через `VITE_API_URL`.
+
+## Команды
+
+- `npm run lint` — oxlint
+- `npm run build` — production-сборка
